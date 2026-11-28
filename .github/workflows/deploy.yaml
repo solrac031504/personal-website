@@ -3,6 +3,7 @@ name: Deploy Personal Website
 on:
   push:
     branches: [main]
+    paths: ['personal-website/**']
   workflow_dispatch:
 
 permissions: {}
