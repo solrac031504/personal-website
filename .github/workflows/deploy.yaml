@@ -34,8 +34,14 @@ jobs:
           : "${VM_SSH_KNOWN_HOSTS:?Missing VM_SSH_KNOWN_HOSTS secret}"
 
           install -m 700 -d "$HOME/.ssh"
-          printf '%s\n' "$VM_SSH_PRIVATE_KEY" > "$HOME/.ssh/deploy_key"
+          deploy_key="${VM_SSH_PRIVATE_KEY//$'\r'/}"
+          deploy_key="${deploy_key//\\n/$'\n'}"
+          printf '%s\n' "$deploy_key" > "$HOME/.ssh/deploy_key"
           chmod 600 "$HOME/.ssh/deploy_key"
+          if ! ssh-keygen -y -P '' -f "$HOME/.ssh/deploy_key" >/dev/null; then
+            echo "VM_SSH_PRIVATE_KEY must contain a valid, unencrypted private key." >&2
+            exit 1
+          fi
           printf '%s\n' "$VM_SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
           chmod 600 "$HOME/.ssh/known_hosts"
 

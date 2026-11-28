@@ -77,7 +77,7 @@ The GitHub Actions workflow deploys on pushes to `main` and can also be started 
 
 - `VM_HOST` - the VM hostname or IP address.
 - `VM_USER` - the SSH account that can run the update script (typically `deploy`).
-- `VM_SSH_PRIVATE_KEY` - a private key dedicated to GitHub Actions; add its public key to that account's `authorized_keys`.
+- `VM_SSH_PRIVATE_KEY` - an unencrypted private key dedicated to GitHub Actions; paste the complete key (including its begin/end lines) into the secret. The workflow accepts normal multiline keys and escaped `\n` line breaks; add the matching public key to that account's `authorized_keys`.
 - `VM_SSH_KNOWN_HOSTS` - the VM's SSH host-key entry, collected and fingerprint-verified out of band.
 
 Optionally set `VM_SSH_PORT` as a variable in the `production` environment when SSH does not use port 22 (it defaults to 22). The VM must have the repository checked out at `/srv/personal-website/app` on `main`, GitHub access for `git pull`, and the server prerequisites described above. The workflow does not use a self-hosted runner; it connects to the VM and runs `deploy/update.sh` there.
