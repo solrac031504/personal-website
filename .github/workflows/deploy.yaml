@@ -1,0 +1,48 @@
+name: Deploy Personal Website
+
+on:
+  push:
+    branches: [main]
+    paths: ['personal-website/**']
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+    steps:
+      - name: Run server update script over SSH
+        env:
+          VM_HOST: ${{ secrets.VM_HOST }}
+          VM_PORT: ${{ vars.VM_SSH_PORT || '22' }}
+          VM_USER: ${{ secrets.VM_USER }}
+          VM_SSH_PRIVATE_KEY: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          VM_SSH_KNOWN_HOSTS: ${{ secrets.VM_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+
+          : "${VM_HOST:?Missing VM_HOST secret}"
+          : "${VM_USER:?Missing VM_USER secret}"
+          : "${VM_SSH_PRIVATE_KEY:?Missing VM_SSH_PRIVATE_KEY secret}"
+          : "${VM_SSH_KNOWN_HOSTS:?Missing VM_SSH_KNOWN_HOSTS secret}"
+
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$VM_SSH_PRIVATE_KEY" > "$HOME/.ssh/deploy_key"
+          chmod 600 "$HOME/.ssh/deploy_key"
+          printf '%s\n' "$VM_SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+
+          ssh \
+            -i "$HOME/.ssh/deploy_key" \
+            -p "$VM_PORT" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            "$VM_USER@$VM_HOST" \
+            'bash /srv/personal-website/app/deploy/update.sh'
