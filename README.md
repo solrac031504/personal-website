@@ -62,10 +62,10 @@ npm run type-check
 
 The production host uses Nginx as a reverse proxy in front of Next.js on `127.0.0.1:3000`. The Nginx and systemd configuration are in `deploy/`.
 
-On the server, `deploy/update.sh`:
+On the server, `deploy/update.sh` serializes concurrent runs with an exclusive lock in the Git metadata directory, outside the working tree. It:
 
 1. Pulls the latest code for the currently checked-out branch.
-2. Checks for `personal-website/.env.production`.
+2. Checks for `personal-website/.env.production` and restricts its permissions to the deploy user.
 3. Installs dependencies with `npm ci`.
 4. Builds the application.
 5. Restarts the `personal-website` systemd service.
