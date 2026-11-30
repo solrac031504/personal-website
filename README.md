@@ -62,6 +62,13 @@ npm run type-check
 
 The production host uses Nginx as a reverse proxy in front of Next.js on `127.0.0.1:3000`. The Nginx and systemd configuration are in `deploy/`.
 
+The rate-limit zone in `deploy/personal-website.nginx-limits.conf` must be installed as `/etc/nginx/conf.d/personal-website-limits.conf`. Ensure `/etc/nginx/nginx.conf` includes `/etc/nginx/conf.d/*.conf` inside its `http` block, where `limit_req_zone` is valid. The site configuration in `deploy/personal-website.nginx.conf` uses that named zone, so install the snippet before enabling the site configuration. From the repository root, install it with:
+
+```bash
+sudo install -m 0644 deploy/personal-website.nginx-limits.conf /etc/nginx/conf.d/personal-website-limits.conf
+sudo nginx -t && sudo systemctl reload nginx
+```
+
 On the server, `deploy/update.sh`:
 
 1. Pulls the latest code for the currently checked-out branch.
