@@ -80,15 +80,15 @@ export default function Home() {
             </span>
           </div>
           <div className="links-list">
-            <p><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/carlos-gonzalez-764b5b217/" target="_blank">www.linkedin.com/in/carlos-gonzalez-764b5b217</a>
+            <p><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/carlos-gonzalez-764b5b217/" target="_blank" rel="noopener noreferrer">www.linkedin.com/in/carlos-gonzalez-764b5b217</a>
             <span className="link-arrow" aria-hidden="true">
               ↗
             </span> </p>
-            <p><b>GitHub:</b> <a href="https://github.com/solrac031504" target="_blank">https://github.com/solrac031504</a>
+            <p><b>GitHub:</b> <a href="https://github.com/solrac031504" target="_blank" rel="noopener noreferrer">https://github.com/solrac031504</a>
             <span className="link-arrow" aria-hidden="true">
               ↗
             </span></p>
-            <p><b>SoundCloud:</b> <a href="https://soundcloud.com/carlos-gonzalez-98597846" target="_blank">https://soundcloud.com/carlos-gonzalez-98597846</a>
+            <p><b>SoundCloud:</b> <a href="https://soundcloud.com/carlos-gonzalez-98597846" target="_blank" rel="noopener noreferrer">https://soundcloud.com/carlos-gonzalez-98597846</a>
             <span className="link-arrow" aria-hidden="true">
               ↗
             </span></p>
@@ -148,7 +148,7 @@ export default function Home() {
               A private, login-protected web app where two people can share calendar events, track relationship complaints, and manage notification preferences.
             </p>
             <p className="details-tech">Python, Flask, SQLite, SQLAlchemy, Flask-Migrate</p>
-            <p className="details-entry-meta">Repository: <a href="https://github.com/solrac031504/loveapp" target="_blank">loveapp</a></p>
+            <p className="details-entry-meta">Repository: <a href="https://github.com/solrac031504/loveapp" target="_blank" rel="noopener noreferrer">loveapp</a></p>
           </article>
           <article className="details-entry">
             <header className="details-entry-heading">
@@ -161,11 +161,11 @@ export default function Home() {
             <p className="details-tech">React, TypeScript, Vite, Deno, Hono, PostgreSQL, TypeORM, Flyway</p>
             <p className="details-entry-meta">
               Repositories:{" "}
-              <a href="https://github.com/solrac031504/musicapp-client">Client</a>
+              <a href="https://github.com/solrac031504/musicapp-client" target="_blank" rel="noopener noreferrer">Client</a>
               {" · "}
-              <a href="https://github.com/solrac031504/musicapp-server">Server</a>
+              <a href="https://github.com/solrac031504/musicapp-server" target="_blank" rel="noopener noreferrer">Server</a>
               {" · "}
-              <a href="https://github.com/solrac031504/musicapp-db">Database</a>
+              <a href="https://github.com/solrac031504/musicapp-db" target="_blank" rel="noopener noreferrer">Database</a>
             </p>
           </article>
           <article className="details-entry">
