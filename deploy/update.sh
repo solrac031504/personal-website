@@ -6,7 +6,7 @@ umask 077
 
 REPO_DIR=/srv/personal-website/app
 APP_DIR="$REPO_DIR/personal-website"
-LOCK_FILE="${REPO_DIR%/*}/.personal-website-deploy.lock"
+LOCK_FILE="$REPO_DIR/.git/personal-website-update.lock"
 
 if ! command -v flock >/dev/null 2>&1; then
     echo "flock is required to safely run deployments concurrently." >&2
